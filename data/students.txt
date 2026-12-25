@@ -1,2 +1,0 @@
-Ali Ahmed,FA25-BSE-001,Software Engineering,1,ali,ali123
-Sara Khan,FA25-BSE-002,Computer Science,1,sara,sara123
