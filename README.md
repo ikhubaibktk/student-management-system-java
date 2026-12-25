@@ -8,8 +8,8 @@ A console-based Student Management System built for the Programming Fundamentals
 **Highlights**
 
 - **Admin:** add / update / delete students and courses, enrol students, enter marks with automatic grading (A–F), view students by department, semester or course, generate report cards, see top performers per course
-- **Student:** login, view profile, enrolled courses and grades
-- Data persists in plain-text CSV files under `data/` — no database setup needed
+- **Student:** login, view profile, enrolled courses, grades and GPA, and change password
+- Data persists in plain-text CSV files under `sms_data/` — no database setup needed
 - Sample data included so it runs immediately
 
 ## Run it
@@ -21,7 +21,7 @@ javac -d out src/StudentManagementSystem.java
 java -cp out StudentManagementSystem
 ```
 
-Run from the project root so the `data/` folder is found (it is created automatically if missing).
+Run from the project root so the `sms_data/` folder is found (it is created automatically if missing).
 
 **Demo logins**
 
@@ -38,19 +38,18 @@ Run from the project root so the `data/` folder is found (it is created automati
 | File | Contents |
 |---|---|
 | `src/StudentManagementSystem.java` | Entire application: menus, auth, CRUD, enrolment, grading, reports |
-| `data/students.txt` | `name,regNo,department,semester,username,password` |
-| `data/courses.txt` | `courseName,courseCode,creditHours` |
-| `data/enrollments.txt` | `username,courseCode` |
-| `data/results.txt` | `regNo,courseName,marks,grade` |
+| `sms_data/students.txt` | `name,regNo,department,semester,username,password` |
+| `sms_data/courses.txt` | `courseName,courseCode,creditHours` |
+| `sms_data/enrollments.txt` | `regNo,courseCode` |
+| `sms_data/results.txt` | `regNo,courseCode,marks` (grade computed) |
 
-Grading: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, F below 40. Report cards are saved to `data/ReportCard_<regNo>.txt`.
+Grading: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, F below 40. Report cards are saved to `sms_data/ReportCard_<regNo>.txt`.
 
 ## Improvements over the original submission
 
-- Replaced hard-coded Windows paths (`D:\...`) with portable relative `data/` paths — runs anywhere
-- Data files auto-created on first run; sample data included
-- Input validation (non-numeric menu input, marks range 0–100)
-- Cleaner structure: shared CSV read/write helpers instead of repeated file code
+- Portable relative `sms_data/` paths — runs anywhere (original used hard-coded Windows paths)
+- GPA weighted by credit hours, change-password, list-courses and atomic file updates
+- Sample data included; input validation throughout
 
 ## Author
 
