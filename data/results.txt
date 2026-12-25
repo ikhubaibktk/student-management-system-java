@@ -1,2 +1,0 @@
-FA25-BSE-001,Programming Fundamentals,88,A
-FA25-BSE-002,Programming Fundamentals,76,B
