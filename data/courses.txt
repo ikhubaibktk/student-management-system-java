@@ -1,0 +1,2 @@
+Programming Fundamentals,CSC103,3
+Calculus,MTH104,3
